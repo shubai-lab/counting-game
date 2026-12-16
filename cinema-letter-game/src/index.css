@@ -1,0 +1,1235 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color: #fff3c4;
+    background: #260403;
+    font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #fff0b0;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.game-shell {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.7),
+      transparent 12%,
+      transparent 88%,
+      rgba(0, 0, 0, 0.72)
+    ),
+    radial-gradient(circle at 62% 45%, rgba(187, 40, 20, 0.62), transparent 38%),
+    linear-gradient(110deg, #1b0303 0%, #5b0806 48%, #260202 100%);
+}
+
+.game-shell::after {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  content: "";
+  box-shadow: inset 0 0 130px 28px rgba(0, 0, 0, 0.78);
+}
+
+.ambient-light {
+  position: absolute;
+  top: -20%;
+  left: 38%;
+  width: 50%;
+  height: 110%;
+  background: radial-gradient(ellipse, rgba(243, 93, 42, 0.18), transparent 65%);
+  mix-blend-mode: screen;
+}
+
+.curtain {
+  position: absolute;
+  z-index: 5;
+  top: -3%;
+  width: 18vw;
+  min-width: 155px;
+  height: 110%;
+  background-image: url("/assets/42714e6e3299acc4.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  filter: saturate(1.2) contrast(1.25) brightness(0.62);
+  pointer-events: none;
+}
+
+/* 左右两帘都取图的居中坐标，显示同一画面 */
+.curtain-left {
+  left: -7vw;
+}
+
+.curtain-right {
+  right: -7vw;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 26px 20px 12px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #e9c978;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+}
+
+.eyebrow-line {
+  width: 34px;
+  height: 1px;
+  background: #c99f4e;
+}
+
+.game-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 18px;
+  border: 1px solid rgba(232, 194, 105, 0.28);
+  background: rgba(37, 2, 1, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.game-stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.game-stats small {
+  color: #ad8b62;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.game-stats strong {
+  min-width: 44px;
+  color: #f6dc95;
+  font-family: ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.game-stats .urgent {
+  color: #ff8f6e;
+  animation: pulse 0.75s ease-in-out infinite alternate;
+}
+
+.stats-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(232, 194, 105, 0.2);
+}
+
+.skip-finale-btn {
+  margin-left: 4px;
+  padding: 6px 14px;
+  border: 1px solid rgba(232, 194, 105, 0.35);
+  background: transparent;
+  color: #ad8b62;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.skip-finale-btn:hover,
+.skip-finale-btn:focus-visible {
+  color: #f6dc95;
+  border-color: rgba(232, 194, 105, 0.7);
+  background: rgba(232, 194, 105, 0.08);
+}
+
+.stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.gallery-column {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4918 / 2614;
+  padding-top: 7.95%;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(164, 52, 30, 0.36), transparent 58%),
+    linear-gradient(100deg, #250302, #852318 47%, #290303);
+}
+
+.hanging-chain {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  z-index: -1;
+  width: 16px;
+  height: 16%;
+  overflow: hidden;
+}
+
+.hanging-chain img {
+  width: 16px;
+  height: 100%;
+}
+
+.chain-left {
+  left: 24.4%;
+}
+
+.chain-right {
+  right: 20.8%;
+}
+
+.painting-frame {
+  position: relative;
+  width: 82.6%;
+  margin: 0 auto;
+  padding: clamp(13px, 1.6vw, 25px);
+  background: linear-gradient(
+    135deg,
+    #5a2d0d,
+    #e0b866 11%,
+    #6c3b14 26%,
+    #d5a757 46%,
+    #402009 72%,
+    #c99843
+  );
+  box-shadow:
+    0 28px 45px rgba(0, 0, 0, 0.55),
+    0 3px 0 #2c1206;
+}
+
+.painting-frame::before {
+  position: absolute;
+  inset: 7px;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  border: 2px solid rgba(255, 229, 151, 0.52);
+  box-shadow: inset 0 0 0 4px rgba(49, 20, 4, 0.8);
+}
+
+.frame-shadow,
+.frame-edge {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.frame-shadow {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.frame-top,
+.frame-bottom {
+  left: 0;
+  width: 100%;
+  height: clamp(13px, 1.6vw, 25px);
+}
+
+.frame-top {
+  top: 0;
+}
+
+.frame-bottom {
+  bottom: 0;
+}
+
+.frame-left,
+.frame-right {
+  top: 0;
+  width: clamp(13px, 1.6vw, 25px);
+  height: 100%;
+}
+
+.frame-left {
+  left: 0;
+}
+
+.frame-right {
+  right: 0;
+}
+
+.painting {
+  position: relative;
+  /* 画框内容区真值 4028×1840（Figma）；锁定比例后图层百分比在任何宽度下都精确对应 */
+  aspect-ratio: 4028 / 1840;
+  /* 原 Figma 画框不裁剪内容（图层允许溢出，如周欢歌右侧 ~2%）；
+     底图自身的 cover 裁切改由 .collage-clip 包裹层负责 */
+  overflow: visible;
+  background: #130b08;
+}
+
+/* 底图裁切层：Figma 真值——底图框 (591,511) 3822×1685，相对内容区 (471,391) 4028×1840
+   偏移 +120,+120 且小于内容区（角色图层溢出底图摆放）。只裁住底图，不影响角色图层溢出 */
+.collage-clip {
+  position: absolute;
+  left: 2.9783%;
+  top: 6.5217%;
+  width: 94.8868%;
+  height: 91.5761%;
+  overflow: hidden;
+}
+
+.collage {
+  width: 100%;
+  height: 100%;
+  /* Figma 默认图片填充 = cover 居中裁切，保持一致 */
+  object-fit: cover;
+  filter: sepia(0.15) contrast(1.06) brightness(0.88);
+  transition: transform 8s ease;
+}
+
+.painting-frame:hover .collage {
+  transform: scale(1.025);
+}
+
+/* castLayers 角色揭幕：来自 Figma AI 新版，画中角色随进度淡出露出底图。
+   原画框不裁剪内容，这里也保持 visible，允许图层溢出（周欢歌右缘/孙宇强1旋转外扩） */
+.cast-collage {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cast-layer {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transition:
+    opacity 0.8s ease,
+    filter 0.8s ease;
+}
+
+.cast-layer.is-revealed {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+/* 12 个角色图层坐标：来自 Figma 节点真值 CSV（868:3719-3730），按画框内容区 4028×1840 换算成百分比 */
+.zhou-huange {
+  top: 8.26%;
+  left: 53.01%;
+  width: 49.11%;
+  height: 39.78%;
+}
+
+.shang-xirui-2 {
+  top: 6.09%;
+  left: 11.10%;
+  width: 39.33%;
+  height: 49.35%;
+}
+
+.su-sansheng {
+  top: 6.09%;
+  left: 2.31%;
+  width: 12.16%;
+  height: 64.62%;
+}
+
+.sun-yuqiang-1 {
+  top: 38.70%;
+  left: 3.81%;
+  width: 40.86%;
+  height: 62.01%;
+  /* x/y 是旋转锚点（Figma transform-origin 0 0），不是旋转后外接矩左上角 */
+  transform: rotate(3.437194deg);
+  transform-origin: 0 0;
+}
+
+.lu-li {
+  top: 17.17%;
+  left: 7.57%;
+  width: 41.12%;
+  height: 43.10%;
+}
+
+.shang-xirui {
+  top: 6.09%;
+  left: 42.77%;
+  width: 29.47%;
+  height: 40.98%;
+}
+
+.yuan-hua {
+  top: 41.74%;
+  left: 7.57%;
+  width: 43.77%;
+  height: 58.21%;
+}
+
+.gao-qiu {
+  top: 54.95%;
+  left: 33.29%;
+  width: 17.13%;
+  height: 45.00%;
+}
+
+.sun-yuqiang-3 {
+  top: 50.49%;
+  left: 47.29%;
+  width: 18.42%;
+  height: 49.67%;
+}
+
+.li-jiahui {
+  top: 17.17%;
+  left: 50.42%;
+  width: 47.12%;
+  height: 44.24%;
+}
+
+.jin-xiaotian {
+  top: 47.12%;
+  left: 51.99%;
+  width: 46.13%;
+  height: 52.17%;
+}
+
+.xiaodao-xingfu {
+  top: 44.95%;
+  left: 48.31%;
+  width: 42.65%;
+  height: 56.47%;
+}
+
+.painting-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 44%, rgba(17, 5, 1, 0.62) 100%);
+  box-shadow: inset 0 0 18px 4px #160704;
+}
+
+.clue {
+  position: absolute;
+  z-index: 4;
+  width: 35px;
+  height: 35px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.clue-ring {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 237, 161, 0.72);
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px #f6a954,
+    inset 0 0 7px #ffd873;
+  animation: clue-pulse 1.7s ease-out infinite;
+}
+
+.clue-star {
+  position: relative;
+  color: #fff0a5;
+  font-size: 16px;
+  text-shadow: 0 0 8px #ffb13b;
+  animation: star-turn 3s linear infinite;
+}
+
+.clue.is-found .clue-ring {
+  inset: 2px;
+  border-color: #fff2ad;
+  background: rgba(228, 163, 58, 0.2);
+  animation: found-burst 0.6s ease-out forwards;
+}
+
+.clue.is-found .clue-star {
+  color: white;
+  transform: scale(1.25);
+  animation: none;
+}
+
+.gallery-caption {
+  margin-top: 2.2%;
+  color: rgba(255, 226, 164, 0.78);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.award-column {
+  position: relative;
+  min-height: 570px;
+}
+
+.red-figure {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  width: 58%;
+  height: 80%;
+  opacity: 0.45;
+  transform: skew(-10deg);
+  background: linear-gradient(
+    145deg,
+    transparent 12%,
+    #b91f13 12% 30%,
+    #5c0804 30% 48%,
+    #d13a1e 48% 66%,
+    transparent 66%
+  );
+}
+
+.award-copy {
+  position: absolute;
+  z-index: 3;
+  top: 5%;
+  right: 0;
+  width: 69%;
+}
+
+.award-kicker {
+  margin-bottom: 8px;
+  color: rgba(235, 196, 101, 0.62);
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+}
+
+.award-copy h1 {
+  color: transparent;
+  background: linear-gradient(180deg, #fff0a7 4%, #d6a846 43%, #8e5e1c 100%);
+  background-clip: text;
+  font-size: clamp(40px, 4.4vw, 72px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.08;
+  filter: drop-shadow(0 2px 0 #6d2c0c);
+  white-space: nowrap;
+}
+
+.title-spark {
+  position: absolute;
+  z-index: 4;
+  top: 2%;
+  left: 32%;
+  width: 42px;
+  animation: star-turn 7s linear infinite;
+}
+
+.person-wrap {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: -2%;
+  width: 58%;
+  height: 90%;
+}
+
+.person-halo {
+  position: absolute;
+  inset: 14% 0 2%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 92, 41, 0.36), transparent 68%);
+  filter: blur(12px);
+}
+
+.person {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(25px 24px 16px rgba(0, 0, 0, 0.42));
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 4;
+  top: 29%;
+  right: -4%;
+  width: 62%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(29, 6, 0, 0.38));
+}
+
+.dedication {
+  position: absolute;
+  right: 0;
+  bottom: 12%;
+  width: 55%;
+  color: #f5dda4;
+  font-size: clamp(11px, 1vw, 15px);
+  line-height: 1.9;
+  text-align: right;
+}
+
+.dedication span {
+  display: block;
+  height: 1px;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, transparent, #dbad58);
+}
+
+.dedication cite {
+  display: block;
+  margin-top: 3px;
+  color: #d2a56b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ===== 问答玩法 ===== */
+
+.dedication-letters {
+  min-height: 150px;
+}
+
+.letter-line {
+  color: #ffe9ad;
+  text-shadow: 0 0 12px rgba(230, 168, 64, 0.55);
+  animation: line-glow 0.9s ease both;
+}
+
+.letter-line-placeholder {
+  color: rgba(245, 221, 164, 0.5);
+  text-shadow: none;
+}
+
+.quiz-card {
+  width: min(560px, 100%);
+  text-align: left;
+}
+
+.quiz-question {
+  margin-bottom: 22px;
+  font-size: clamp(17px, 2.6vw, 21px);
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border: 1px solid rgba(232, 194, 105, 0.4);
+  color: #f7e3b0;
+  background: rgba(66, 14, 8, 0.55);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quiz-option:not(:disabled):hover {
+  border-color: #edcf86;
+  background: rgba(122, 44, 18, 0.6);
+  transform: translateX(4px);
+}
+
+.quiz-option.is-locked {
+  opacity: 0.55;
+}
+
+.quiz-option-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(232, 194, 105, 0.5);
+  border-radius: 50%;
+  color: #e9c978;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.quiz-feedback {
+  min-height: 24px;
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  text-align: center;
+  animation: fade-in 0.3s ease both;
+}
+
+.quiz-feedback.ok {
+  color: #ffe9ad;
+  text-shadow: 0 0 10px rgba(230, 168, 64, 0.6);
+}
+
+.quiz-feedback.no {
+  color: #ff9f7e;
+}
+
+.full-letter {
+  max-width: 380px;
+  margin: 20px auto 0;
+  padding: 18px 22px;
+  border: 1px solid rgba(232, 194, 105, 0.35);
+  background: rgba(255, 218, 137, 0.06);
+  color: #ffe9ad;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  line-height: 2.1;
+  text-align: center;
+}
+
+.full-letter p {
+  animation: line-glow 0.9s ease both;
+}
+
+.full-letter p:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.full-letter p:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.full-letter p:nth-child(4) {
+  animation-delay: 1.05s;
+}
+
+.full-letter p:nth-child(5) {
+  animation-delay: 1.4s;
+}
+
+@keyframes line-glow {
+  from {
+    opacity: 0;
+    filter: brightness(2.2);
+  }
+}
+
+/* ===== 叙事节奏 / 终幕 ===== */
+
+.clue.is-current .clue-star {
+  font-size: 18px;
+  animation: star-turn 3s linear infinite;
+}
+
+.finale-stage {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(92vw, 900px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 8dvh 20px 40px;
+  text-align: center;
+}
+
+.finale-copy {
+  animation: fade-in 1.2s ease both;
+}
+
+.finale-kicker {
+  margin-bottom: 10px;
+  color: rgba(235, 196, 101, 0.7);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+}
+
+.finale-title {
+  color: transparent;
+  background: linear-gradient(180deg, #fff0a7 4%, #d6a846 43%, #8e5e1c 100%);
+  background-clip: text;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 0 #6d2c0c);
+}
+
+.finale-person-wrap {
+  position: relative;
+  width: min(420px, 74vw);
+  margin-top: 12px;
+  /* 两张 PNG 画布同为 4918×2614（ratio 1.882），完全重叠对齐：
+     人物内容中心在画布 35.0%, 飘带内容中心在 68.5%——都是设计原位 */
+  aspect-ratio: 4918 / 2614;
+  animation: person-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.6s;
+}
+
+.finale-person-wrap .person-halo {
+  position: absolute;
+  /* 人物内容垂直占画布 3.7%~100%，光晕罩住整个人物本体 */
+  inset: 4% 8% 0;
+}
+
+.finale-person {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(25px 24px 16px rgba(0, 0, 0, 0.42));
+}
+
+.finale-ribbon {
+  position: absolute;
+  /* 两张图画布同为 4918×2614：与人物图完全重叠对齐（共用同一个中心点），
+     内容在画布上的相对位置即 Figma 设计位置 */
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgba(29, 6, 0, 0.38));
+}
+
+@keyframes person-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(46px) scale(0.94);
+  }
+}
+
+.finale-letter {
+  max-width: 480px;
+  margin-top: 26px;
+  padding: 24px 30px;
+  border: 1px solid rgba(232, 194, 105, 0.35);
+  background: linear-gradient(155deg, rgba(255, 218, 137, 0.07), transparent 60%);
+  color: #ffe9ad;
+  font-size: clamp(13px, 1.6vw, 16px);
+  letter-spacing: 0.12em;
+  line-height: 2.2;
+  text-align: center;
+}
+
+.finale-letter p,
+.finale-letter cite {
+  animation: line-glow 0.9s ease both;
+}
+
+/* 收信人名字：单独一行、大字、金色发亮 */
+.finale-name {
+  margin-top: 10px;
+  color: #fff0a7;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-shadow:
+    0 0 14px rgba(255, 200, 90, 0.85),
+    0 0 34px rgba(230, 150, 50, 0.55),
+    0 2px 0 #6d2c0c;
+}
+
+.finale-lead {
+  margin-bottom: 10px;
+  color: rgba(245, 221, 164, 0.75);
+  font-size: 0.85em;
+  letter-spacing: 0.2em;
+}
+
+.finale-letter cite {
+  display: block;
+  margin-top: 8px;
+  color: #d2a56b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+.finale-replay {
+  margin-top: 34px;
+  animation: fade-in 1s ease both;
+  animation-delay: 5s;
+  opacity: 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(22, 1, 0, 0.66);
+  backdrop-filter: blur(7px);
+  animation: fade-in 0.35s ease both;
+}
+
+.game-card {
+  position: relative;
+  width: min(510px, 100%);
+  padding: 44px 48px 46px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 199, 116, 0.52);
+  background:
+    linear-gradient(135deg, rgba(255, 218, 137, 0.08), transparent 45%),
+    linear-gradient(155deg, #4d0c08 0%, #260402 78%);
+  box-shadow:
+    0 32px 85px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 6px rgba(47, 5, 2, 0.72);
+  text-align: center;
+  animation: card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.game-card::before,
+.game-card::after {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  content: "";
+  border-color: #d5a75d;
+  opacity: 0.55;
+}
+
+.game-card::before {
+  top: 14px;
+  left: 14px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.game-card::after {
+  right: 14px;
+  bottom: 14px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.card-number {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  color: rgba(223, 182, 98, 0.38);
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.card-ornament {
+  margin-bottom: 16px;
+  color: #f7db85;
+  font-size: 28px;
+  text-shadow: 0 0 20px #dd822e;
+}
+
+.card-kicker {
+  margin-bottom: 10px;
+  color: #caa55d;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+}
+
+.game-card h2 {
+  color: #fff0ba;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.card-description {
+  max-width: 390px;
+  margin: 20px auto 0;
+  color: rgba(245, 220, 166, 0.68);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.rules {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: #dfbd75;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.rules i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c28e43;
+}
+
+.gold-button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  min-width: 205px;
+  padding: 14px 18px 14px 25px;
+  border: 1px solid #edcf86;
+  color: #391006;
+  background: linear-gradient(120deg, #bc7d2e, #f3dd91 44%, #c28c3b);
+  box-shadow: 0 10px 25px rgba(9, 0, 0, 0.35);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.gold-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.gold-button b {
+  margin-left: auto;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.result-card {
+  width: min(540px, 100%);
+}
+
+.result-score {
+  margin-top: 17px;
+  color: #e7bd63;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.result-card .gold-button {
+  margin-top: 27px;
+}
+
+@keyframes clue-pulse {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes star-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes found-burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.48;
+  }
+}
+
+@media (max-width: 1020px) {
+  .curtain {
+    width: 27vw;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    width: min(100%, 430px);
+    padding: 17px 18px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .eyebrow-line {
+    display: none;
+  }
+
+  .game-stats {
+    gap: 10px;
+    padding: 6px 9px;
+  }
+
+  .game-stats small {
+    display: none;
+  }
+
+  .game-stats strong {
+    min-width: 36px;
+    font-size: 12px;
+  }
+
+  .stats-divider {
+    height: 16px;
+  }
+
+  .skip-finale-btn {
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+
+  .stage {
+    width: min(100%, 430px);
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .painting-frame {
+    padding: 12px;
+  }
+
+  .frame-top,
+  .frame-bottom {
+    height: 12px;
+  }
+
+  .frame-left,
+  .frame-right {
+    width: 12px;
+  }
+
+  .gallery-caption {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .award-column {
+    min-height: 430px;
+  }
+
+  .award-copy {
+    right: 2%;
+    width: 72%;
+  }
+
+  .award-copy h1 {
+    font-size: 38px;
+  }
+
+  .person-wrap {
+    width: 70%;
+  }
+
+  .ribbon {
+    top: 31%;
+    width: 64%;
+  }
+
+  .dedication {
+    right: 2%;
+    bottom: 7%;
+    width: 61%;
+    font-size: 10px;
+  }
+
+  .game-card {
+    padding: 39px 25px 36px;
+  }
+
+  .card-description {
+    font-size: 13px;
+  }
+
+  .rules {
+    gap: 9px;
+    font-size: 10px;
+  }
+}
