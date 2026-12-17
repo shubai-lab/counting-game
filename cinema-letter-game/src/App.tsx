@@ -232,6 +232,69 @@ export default function App() {
     }
   }, []);
 
+  // 安卓 Chromium 已知缺陷：竖屏旋转布局（.game-shell rotate(90deg)）下，
+  // 弹窗内嵌套滚动条（.modal-backdrop / .game-card）触摸手势命中了却不滚动
+  // （iOS Safari 由原生滚动接管，一切正常）。
+  // 兜底：只对安卓触屏启用。touchmove 之间若原生 scrollTop 没动，说明原生
+  // 滚动已失效，手动把设备横向位移换算成 scrollTop（页面被旋转 90°，滚动
+  // 轴向对应设备的横轴）；原生滚动一旦在工作，scrollTop 自己会变，此兜底
+  // 自动让位，不会双重滚动。iOS 走 UA 门控直接跳过，行为零变化。
+  useEffect(() => {
+    const isAndroidTouch = /android/i.test(navigator.userAgent) && "ontouchstart" in window;
+    if (!isAndroidTouch) return;
+    let scroller: HTMLElement | null = null;
+    let lastX = 0;
+    let lastY = 0;
+    let lastTop = 0;
+    let engaged = false;
+    let accumulated = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      scroller =
+        e.target instanceof HTMLElement
+          ? e.target.closest<HTMLElement>(".modal-backdrop, .game-card")
+          : null;
+      engaged = false;
+      accumulated = 0;
+      if (!scroller) return;
+      lastX = e.touches[0].clientX;
+      lastY = e.touches[0].clientY;
+      lastTop = scroller.scrollTop;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!scroller) return;
+      const x = e.touches[0].clientX;
+      const y = e.touches[0].clientY;
+      const dX = x - lastX;
+      const dY = y - lastY;
+      lastX = x;
+      lastY = y;
+      if (!engaged) {
+        if (scroller.scrollTop !== lastTop) {
+          // 原生滚动正常工作，全程不插手
+          lastTop = scroller.scrollTop;
+          return;
+        }
+        accumulated += Math.abs(dX) + Math.abs(dY);
+        if (accumulated < 4) return; // 过滤点按的轻微抖动
+        engaged = true;
+      }
+      const before = scroller.scrollTop;
+      // 旋转布局：设备横向 = 页面滚动轴向；万一在未旋转场景下失效，纵向兜底
+      scroller.scrollTop += dX;
+      if (scroller.scrollTop === before) scroller.scrollTop -= dY;
+      if (scroller.scrollTop !== before) {
+        lastTop = scroller.scrollTop;
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => {
+      document.removeEventListener("touchstart", onTouchStart);
+      document.removeEventListener("touchmove", onTouchMove);
+    };
+  }, []);
+
   // 已送达的角色 key：答对谁，画里谁就淡出
   const revealedChars = new Set(delivered.map((d) => d.key));
 
