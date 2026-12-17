@@ -215,6 +215,23 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [status]);
 
+  // 开场弹窗期间把画框底图、12 张角色图层、终幕两张图统统预解码：
+  // 手机上「已下载」不等于「已解码」，首答/进终幕时才补栅格化，
+  // 会出现整批图层几秒不画的黑块。趁用户读开场文案的空档提前做掉。
+  useEffect(() => {
+    const sources = [
+      "1cb621dbf9524df1.webp",
+      ...castLayers.map((l) => l.src),
+      "d5a0c15c68cf2670.webp",
+      "c3725f53beb9f5d2.webp",
+    ];
+    for (const src of sources) {
+      const img = new Image();
+      img.src = asset(src);
+      img.decode?.().catch(() => {});
+    }
+  }, []);
+
   // 已送达的角色 key：答对谁，画里谁就淡出
   const revealedChars = new Set(delivered.map((d) => d.key));
 

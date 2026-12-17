@@ -355,6 +355,10 @@
   /* 只过渡 opacity：filter 过渡会逼手机合成器反复重栅格化，
      一答对整批图层被丢弃，几秒后才恢复（遮罩全消失的闪烁） */
   transition: opacity 0.8s ease;
+  /* 提升为独立合成器层：竖屏下整页躺在 rotate(90deg) 容器里，
+     若图层 opacity 过渡不独立成层，iOS 会把整个旋转容器的
+     已栅格化画面缓存整块丢弃重画，正是「遮罩全消失 3 秒」的根因 */
+  will-change: opacity;
 }
 
 .cast-layer.is-revealed {
