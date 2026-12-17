@@ -809,7 +809,7 @@
 
 .finale-person-wrap {
   position: relative;
-  width: min(420px, 74vw);
+  width: min(630px, 100vw);
   margin-top: 12px;
   /* 两张 PNG 画布同为 4918×2614（ratio 1.882），完全重叠对齐：
      人物内容中心在画布 35.0%, 飘带内容中心在 68.5%，都是设计原位 */
@@ -876,7 +876,7 @@
 .finale-name {
   margin-top: 10px;
   color: #fff0a7;
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: clamp(39px, 6vw, 54px);
   font-weight: 600;
   letter-spacing: 0.5em;
   text-shadow:
@@ -1309,7 +1309,7 @@
   }
 
   .finale-person-wrap {
-    width: min(340px, 62%);
+    width: min(510px, 93%);
     margin-top: 8px;
   }
 
@@ -1376,6 +1376,6 @@
   }
 
   .finale-person-wrap {
-    width: min(300px, 46%);
+    width: min(450px, 70%);
   }
 }
