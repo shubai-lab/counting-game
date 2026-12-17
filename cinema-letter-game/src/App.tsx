@@ -379,24 +379,24 @@ export default function App() {
             <img className="finale-ribbon" src={asset("c3725f53beb9f5d2.webp")} alt="写有尹正的金色飘带" />
           </div>
           <div className="finale-letter">
-            <p className="finale-lead" style={{ animationDelay: "0.8s" }}>
+            <p className="finale-lead" style={{ animationDelay: "0.5s" }}>
               十封信都寄到了。那么：
             </p>
             {delivered.map((clue, i) => (
-              <p key={clue.id} style={{ animationDelay: `${1.4 + i * 0.5}s` }}>
+              <p key={clue.id} style={{ animationDelay: `${1.0 + i * 0.28}s` }}>
                 {clue.quiz.letterLine}
               </p>
             ))}
-            <p style={{ animationDelay: `${1.4 + delivered.length * 0.5}s` }}>
+            <p style={{ animationDelay: `${1.0 + delivered.length * 0.28}s` }}>
               入行十三年，十三个角色，封封有回响。
             </p>
-            <p style={{ animationDelay: `${1.6 + delivered.length * 0.5}s` }}>
+            <p style={{ animationDelay: `${1.15 + delivered.length * 0.28}s` }}>
               第1届 · 给电影人的情书 · 收信人奖
             </p>
-            <p className="finale-name" style={{ animationDelay: `${1.8 + delivered.length * 0.5}s` }}>
+            <p className="finale-name" style={{ animationDelay: `${1.3 + delivered.length * 0.28}s` }}>
               尹正
             </p>
-            <cite style={{ animationDelay: `${2.1 + delivered.length * 0.5}s` }}>by shubai</cite>
+            <cite style={{ animationDelay: `${1.5 + delivered.length * 0.28}s` }}>by shubai</cite>
           </div>
           <button className="gold-button finale-replay" onClick={startGame}>
             <span>再读一遍这十封信</span>

@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>光影来信 · 互动小游戏</title>
+    <!-- 终幕人物图不在首屏，等 React 渲染后才开始加载，进终幕会白等下载。
+         提前预取，答完信时多半已在缓存里（路径带 vite base 前缀，和运行时 asset() 一致） -->
+    <link rel="prefetch" href="/counting-game/cinema-letter-game/assets/d5a0c15c68cf2670.webp" as="image" />
+    <link rel="prefetch" href="/counting-game/cinema-letter-game/assets/c3725f53beb9f5d2.webp" as="image" />
   </head>
   <body>
     <div id="root"></div>

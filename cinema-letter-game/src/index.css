@@ -352,14 +352,13 @@
   position: absolute;
   max-width: none;
   object-fit: cover;
-  transition:
-    opacity 0.8s ease,
-    filter 0.8s ease;
+  /* 只过渡 opacity：filter 过渡会逼手机合成器反复重栅格化，
+     一答对整批图层被丢弃，几秒后才恢复（遮罩全消失的闪烁） */
+  transition: opacity 0.8s ease;
 }
 
 .cast-layer.is-revealed {
   opacity: 0;
-  filter: blur(3px);
 }
 
 /* 12 个角色图层坐标：来自 Figma 节点真值 CSV（868:3719-3730），按画框内容区 4028×1840 换算成百分比 */
@@ -820,7 +819,8 @@
      人物内容中心在画布 35.0%, 飘带内容中心在 68.5%，都是设计原位 */
   aspect-ratio: 4918 / 2614;
   animation: person-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.6s;
+  /* 不加 delay：人物本身是 after 布局完成后才开始下载的图片，
+     叠加 0.6s 延迟 + 下载耗时，真机上人物要等约 3 秒才出现 */
 }
 
 .finale-person-wrap .person-halo {
@@ -873,6 +873,7 @@
 .finale-letter p,
 .finale-letter cite {
   animation: line-glow 0.9s ease both;
+  /* 短反馈：文本自带入场动画，不额外加延迟（每个 p 的 delay 由 App.tsx 内联控制） */
 }
 
 /* 收信人名字：单独一行、大字、金色发亮 */
@@ -908,7 +909,7 @@
 .finale-replay {
   margin-top: 34px;
   animation: fade-in 1s ease both;
-  animation-delay: 5s;
+  animation-delay: 3s;
   opacity: 0;
 }
 
