@@ -70,7 +70,20 @@
 - [x] 图层坐标按 Figma CSV 精确对齐 + `.painting` 比例锁定（2026-12-16 第一轮）
 - [x] 底图框对齐修复：`.collage-clip` 按 Figma 真值 (120,120,3822,1685) 定位（2026-12-16 第二轮，用户已确认对齐 OK）
 - [x] build / 打包（2026-12-16：`npx vite build` 通过，`tsc --noEmit` 零错误；dist/ 共 49MB，含 79 个 assets 文件，JS 233KB/gzip 75KB、CSS 20.7KB/gzip 6.2KB，素材全在本地无外链）
-- [x] 部署 GitHub Pages（2026-12-17 上线）：https://shubai-lab.github.io/counting-game/cinema-letter-game/ 。gh-pages 分支只放构建产物；往那边推时只 add dist 内容。手机竖屏自动旋转成横板（CSS rotate，无提示），弹窗限高 750px 超高可滑，终幕在旋转容器内滚动
+- [x] 部署 GitHub Pages（2026-12-17 上线）：https://shubai-lab.github.io/counting-game/cinema-letter-game/ 。gh-pages 分支只放构建产物；往那边推时只 add dist 内容
+- [x] 手机横板适配（2026-12-17）：竖屏窄视口整页 CSS rotate(90deg) 旋转，无提示；弹窗限高 750px 超高可滑；终幕由旋转容器内部接管滚动
+- [x] 文案清理（2026-12-17）：全文去破折号与装饰 emoji，箭头写成文字（collab 57801314）；答对答错语气词（～/啦/哦）与界面图标（→ ✉ ✦ ↻ ✔ ✘）属刻意设计，保留
+- [x] 渲染性能修复（2026-12-17，collab 4fe1b788）：见下节
+
+## 渲染性能修复（2026-12-17，用户手机实测反馈）
+
+用户反馈四个现象：①打开后油画呈全遮罩态 ②答第一封后全部遮罩消失变全显示 ③约 3 秒后才恢复正确遮罩 ④终幕人物约 3 秒才出现、文本约 5 秒才刷新。根因与修法：
+
+1. ①②③ 同源：`.cast-layer` 揭幕过渡原来同时跑 `opacity + filter: blur(3px)`。手机 GPU 碰 filter 动画要整层重栅格化，一答对触发整批图层变化，合成器把已画好图层全丢，等解码/重栅格化完成才恢复。修法：过渡只留 `opacity`，揭幕感不变（index.css `.cast-layer`）。
+2. ④ 前半：终幕人物图要等 React 渲染 DOM 后才开始下载，又叠了 0.6s 动画延迟。修法：index.html 加 `<link rel="prefetch">` 预取两张终幕图（注意 href 必须带 vite base 前缀 `/counting-game/cinema-letter-game/assets/`，和运行时 asset() 一致）；人物动画 delay 去掉。
+3. ④ 后半：颁奖词逐行点亮原 0.5s/行，10 行落款要等 8 秒。收紧为 0.28s/行（App.tsx 内联 animationDelay 公式 `1.0 + i*0.28`），「再读一遍」按钮 5s 改 3s。
+4. 素材瘦身：12 张角色 PNG 原宽 2100~3100px，等比缩到 1500px；底图/终幕/幕布 WebP 重压。素材总重约 690KB 降到 393KB。原图备份在项目外 `cinema-letter-game-original-assets/`。
+5. 弹窗遮罩一帧裸画框（用户更早反馈）：`.modal-backdrop` 带 backdrop-filter 的元素做 opacity 入场动画时 blur 被合成器丢弃。修法：遮罩不做入场动画，直接以最终态出现（collab 083e5f3a）。
 
 ## 可能的坑
 
@@ -89,4 +102,4 @@
 6. **v4 猜角色版（12-16）**：clues 从 5 封扩到 10 封，答案全角色名，揭幕改 `char` key 按角色消隐（商细蕊/孙宇强两张图层成对淡出），光点重排到角色位置，孙宇强「半米也很好」挪到最后收尾。陆离不用白眼梗。
 7. **对齐修复（12-16）**：见上文「画框对齐」一节。
 
-最后更新：2026-12-17
+最后更新：2026-12-17（归档：横板适配、文案清理、渲染性能修复均已上线）
