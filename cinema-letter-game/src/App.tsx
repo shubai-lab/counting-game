@@ -272,7 +272,7 @@ export default function App() {
         } else {
           setCurrent((c) => c + 1);
         }
-      }, 1500);
+      }, 900);
     } else {
       setQuizFeedback({ ok: false, note: activeClue.quiz.wrongNote });
     }
@@ -388,7 +388,6 @@ export default function App() {
         <section className="stage finale-stage" aria-label="最佳收信人奖">
           <div className="finale-copy">
             <p className="finale-kicker">THE LETTER TO CINEMA</p>
-            <h1 className="finale-title">最佳收信人奖</h1>
           </div>
           <div className="finale-person-wrap">
             <div className="person-halo" />

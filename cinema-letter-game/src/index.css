@@ -62,7 +62,10 @@
 }
 
 .game-shell::after {
-  position: absolute;
+  /* fixed 而非 absolute：终幕内容高出数屏，absolute 暗角只盖住首屏，
+     往下滚时暗角底缘会从屏幕中间横穿出一条黑线。fixed 让边缘暗角
+     恒定罩在视口上，滚动时不再「穿过」画面（旋转布局下另见横板断点） */
+  position: fixed;
   inset: 0;
   z-index: 8;
   pointer-events: none;
@@ -660,7 +663,7 @@
 
 .quiz-question {
   margin-bottom: 22px;
-  font-size: clamp(17px, 2.6vw, 21px);
+  font-size: 15px;
   line-height: 1.75;
   letter-spacing: 0.04em;
   text-align: center;
@@ -802,17 +805,6 @@
   font-family: Georgia, serif;
   font-size: 11px;
   letter-spacing: 0.35em;
-}
-
-.finale-title {
-  color: transparent;
-  background: linear-gradient(180deg, #fff0a7 4%, #d6a846 43%, #8e5e1c 100%);
-  background-clip: text;
-  font-size: clamp(36px, 6vw, 68px);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  filter: drop-shadow(0 2px 0 #6d2c0c);
 }
 
 .finale-person-wrap {
@@ -1269,6 +1261,21 @@
     overscroll-behavior: contain;
     transform: rotate(90deg);
     transform-origin: 0 0;
+  }
+
+  /* 旋转布局下 body 不滚、.game-shell 自滚，fixed 定位会脱离旋转容器。
+     暗角改回 absolute 跟着滚动内容走——但要把渐变改成上下两段式：
+     顶端暗角贴滚动起点、底端暗角贴滚动终点，滚动中途视口只露出渐变透明带，
+     黑线不会穿屏 */
+  .game-shell::after {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    box-shadow: none;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 130px),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.62), transparent 130px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.66), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.66));
   }
 
   /* 弹窗跟着舞台一起转（position: fixed 相对旋转后的容器定位） */
