@@ -314,7 +314,7 @@ export default function App() {
                   <div className="collage-clip">
                     <img
                       className="collage"
-                      src="/assets/1cb621dbf9524df1.png"
+                      src="/assets/1cb621dbf9524df1.webp"
                       alt="由多部电影片段组成的暖色光影拼贴"
                     />
                   </div>
@@ -372,8 +372,8 @@ export default function App() {
           </div>
           <div className="finale-person-wrap">
             <div className="person-halo" />
-            <img className="finale-person" src="/assets/d5a0c15c68cf2670.png" alt="身着黑色礼服的获奖者" />
-            <img className="finale-ribbon" src="/assets/c3725f53beb9f5d2.png" alt="写有尹正的金色飘带" />
+            <img className="finale-person" src="/assets/d5a0c15c68cf2670.webp" alt="身着黑色礼服的获奖者" />
+            <img className="finale-ribbon" src="/assets/c3725f53beb9f5d2.webp" alt="写有尹正的金色飘带" />
           </div>
           <div className="finale-letter">
             <p className="finale-lead" style={{ animationDelay: "0.8s" }}>
