@@ -200,6 +200,9 @@ const castLayers = [
   { src: "05c4ac8c55323f50.png", className: "xiaodao-xingfu", char: "xiaodao-xingfu" },
 ];
 
+/** 拼接带 vite base 的素材绝对路径（直接写 "/assets/.." 会丢掉子目录前缀） */
+const asset = (name: string) => `${import.meta.env.BASE_URL}assets/${name}`;
+
 export default function App() {
   const [status, setStatus] = useState<GameStatus>("intro");
   const [current, setCurrent] = useState(0);
@@ -298,23 +301,23 @@ export default function App() {
           <section className="stage" aria-label="拆开电影里的十封来信">
             <div className="gallery-column">
               <div className="hanging-chain chain-left" aria-hidden="true">
-                <img src="/assets/c3b3809d163749d7.svg" alt="" />
+                <img src={asset("c3b3809d163749d7.svg")} alt="" />
               </div>
               <div className="hanging-chain chain-right" aria-hidden="true">
-                <img src="/assets/83625de5bcf2881b.svg" alt="" />
+                <img src={asset("83625de5bcf2881b.svg")} alt="" />
               </div>
 
               <div className="painting-frame">
-                <img className="frame-shadow" src="/assets/f8beedd7eb071188.svg" alt="" />
-                <img className="frame-edge frame-top" src="/assets/29666ed52774fc17.svg" alt="" />
-                <img className="frame-edge frame-right" src="/assets/ed0bdc047808ef0a.svg" alt="" />
-                <img className="frame-edge frame-bottom" src="/assets/1290a50083a412b6.svg" alt="" />
-                <img className="frame-edge frame-left" src="/assets/c1b4b91bcff51296.svg" alt="" />
+                <img className="frame-shadow" src={asset("f8beedd7eb071188.svg")} alt="" />
+                <img className="frame-edge frame-top" src={asset("29666ed52774fc17.svg")} alt="" />
+                <img className="frame-edge frame-right" src={asset("ed0bdc047808ef0a.svg")} alt="" />
+                <img className="frame-edge frame-bottom" src={asset("1290a50083a412b6.svg")} alt="" />
+                <img className="frame-edge frame-left" src={asset("c1b4b91bcff51296.svg")} alt="" />
                 <div className="painting">
                   <div className="collage-clip">
                     <img
                       className="collage"
-                      src="/assets/1cb621dbf9524df1.webp"
+                      src={asset("1cb621dbf9524df1.webp")}
                       alt="由多部电影片段组成的暖色光影拼贴"
                     />
                   </div>
@@ -325,7 +328,7 @@ export default function App() {
                         className={`cast-layer ${layer.className} ${
                           revealedChars.has(layer.char) ? "is-revealed" : ""
                         }`}
-                        src={`/assets/${layer.src}`}
+                        src={asset(layer.src)}
                         alt=""
                       />
                     ))}
@@ -372,8 +375,8 @@ export default function App() {
           </div>
           <div className="finale-person-wrap">
             <div className="person-halo" />
-            <img className="finale-person" src="/assets/d5a0c15c68cf2670.webp" alt="身着黑色礼服的获奖者" />
-            <img className="finale-ribbon" src="/assets/c3725f53beb9f5d2.webp" alt="写有尹正的金色飘带" />
+            <img className="finale-person" src={asset("d5a0c15c68cf2670.webp")} alt="身着黑色礼服的获奖者" />
+            <img className="finale-ribbon" src={asset("c3725f53beb9f5d2.webp")} alt="写有尹正的金色飘带" />
           </div>
           <div className="finale-letter">
             <p className="finale-lead" style={{ animationDelay: "0.8s" }}>
