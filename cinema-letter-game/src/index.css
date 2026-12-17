@@ -46,7 +46,9 @@
 .game-shell {
   position: relative;
   min-height: 100dvh;
-  overflow: hidden;
+  /* 终幕内容可超出视口；滚动统一由 html/body 承担（正常朝向），
+     手机旋转布局下由旋转后的 .game-shell 自己滚（见横板断点） */
+  overflow: visible;
   background:
     linear-gradient(
       90deg,
@@ -1245,6 +1247,8 @@
     width: 100svh;
     height: 100vw;
     overflow: hidden;
+    /* iOS Safari 竖屏下橡皮筋效果会和旋转布局打架，锁死 */
+    position: fixed;
   }
 
   .game-shell {
@@ -1254,6 +1258,9 @@
     width: 100svh;
     height: 100vw;
     min-height: 0;
+    /* 终幕颁奖词远超一屏高度：外层锁死滚动，由旋转容器内部接管（画框页/终幕页都能上下滑） */
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: rotate(90deg);
     transform-origin: 0 0;
   }
