@@ -5,6 +5,12 @@
     color: #fff3c4;
     background: #260403;
     font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+    /* 字号标准：全站正文只用这四档，大字（标题/名字）走各自 clamp
+       10px 装饰微标 · 12px 辅助说明 · 14px 正文 · 15px 题干与数据 */
+    --fs-micro: 10px;
+    --fs-caption: 12px;
+    --fs-body: 14px;
+    --fs-emphasis: 15px;
   }
 
   html {
@@ -123,7 +129,7 @@
   align-items: center;
   gap: 13px;
   color: #e9c978;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.28em;
 }
 
@@ -151,7 +157,7 @@
 
 .game-stats small {
   color: #ad8b62;
-  font-size: 10px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.15em;
 }
 
@@ -159,7 +165,7 @@
   min-width: 44px;
   color: #f6dc95;
   font-family: ui-monospace, monospace;
-  font-size: 15px;
+  font-size: var(--fs-emphasis);
   font-weight: 500;
 }
 
@@ -180,7 +186,7 @@
   border: 1px solid rgba(232, 194, 105, 0.35);
   background: transparent;
   color: #ad8b62;
-  font-size: 11px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.12em;
   cursor: pointer;
   transition: color 0.25s, border-color 0.25s, background 0.25s;
@@ -510,7 +516,7 @@
 .gallery-caption {
   margin-top: 2.2%;
   color: rgba(255, 226, 164, 0.78);
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.14em;
   text-align: center;
 }
@@ -550,7 +556,7 @@
   margin-bottom: 8px;
   color: rgba(235, 196, 101, 0.62);
   font-family: Georgia, serif;
-  font-size: 10px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.35em;
 }
 
@@ -635,7 +641,7 @@
   margin-top: 3px;
   color: #d2a56b;
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.08em;
 }
 
@@ -663,7 +669,7 @@
 
 .quiz-question {
   margin-bottom: 22px;
-  font-size: 15px;
+  font-size: var(--fs-emphasis);
   line-height: 1.75;
   letter-spacing: 0.04em;
   text-align: center;
@@ -683,7 +689,7 @@
   border: 1px solid rgba(232, 194, 105, 0.4);
   color: #f7e3b0;
   background: rgba(66, 14, 8, 0.55);
-  font-size: 14px;
+  font-size: var(--fs-body);
   letter-spacing: 0.05em;
   line-height: 1.6;
   text-align: left;
@@ -711,7 +717,7 @@
   border-radius: 50%;
   color: #e9c978;
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   line-height: 26px;
   text-align: center;
 }
@@ -719,7 +725,7 @@
 .quiz-feedback {
   min-height: 24px;
   margin-top: 18px;
-  font-size: 13px;
+  font-size: var(--fs-body);
   letter-spacing: 0.06em;
   line-height: 1.8;
   text-align: center;
@@ -742,7 +748,7 @@
   border: 1px solid rgba(232, 194, 105, 0.35);
   background: rgba(255, 218, 137, 0.06);
   color: #ffe9ad;
-  font-size: 13px;
+  font-size: var(--fs-body);
   letter-spacing: 0.1em;
   line-height: 2.1;
   text-align: center;
@@ -803,7 +809,7 @@
   margin-bottom: 10px;
   color: rgba(235, 196, 101, 0.7);
   font-family: Georgia, serif;
-  font-size: 11px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.35em;
 }
 
@@ -897,7 +903,7 @@
   margin-top: 8px;
   color: #d2a56b;
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   font-style: normal;
   letter-spacing: 0.08em;
 }
@@ -905,7 +911,8 @@
 .finale-replay {
   margin-top: 34px;
   animation: fade-in 1s ease both;
-  animation-delay: 3s;
+  /* 逐行点亮总时长约 4.1s（12 行 × 0.28s），按钮在文字亮完后出现 */
+  animation-delay: 4.5s;
   opacity: 0;
 }
 
@@ -968,7 +975,7 @@
   right: 28px;
   color: rgba(223, 182, 98, 0.38);
   font-family: Georgia, serif;
-  font-size: 12px;
+  font-size: var(--fs-caption);
 }
 
 .card-ornament {
@@ -981,7 +988,7 @@
 .card-kicker {
   margin-bottom: 10px;
   color: #caa55d;
-  font-size: 11px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.34em;
 }
 
@@ -996,7 +1003,7 @@
   max-width: 390px;
   margin: 20px auto 0;
   color: rgba(245, 220, 166, 0.68);
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 2;
 }
 
@@ -1007,7 +1014,7 @@
   gap: 14px;
   margin: 24px 0;
   color: #dfbd75;
-  font-size: 12px;
+  font-size: var(--fs-caption);
   letter-spacing: 0.08em;
 }
 
@@ -1030,7 +1037,7 @@
   color: #391006;
   background: linear-gradient(120deg, #bc7d2e, #f3dd91 44%, #c28c3b);
   box-shadow: 0 10px 25px rgba(9, 0, 0, 0.35);
-  font-size: 14px;
+  font-size: var(--fs-body);
   letter-spacing: 0.16em;
   transition:
     transform 0.2s ease,
@@ -1057,7 +1064,7 @@
   margin-top: 17px;
   color: #e7bd63;
   font-family: ui-monospace, monospace;
-  font-size: 13px;
+  font-size: var(--fs-body);
   letter-spacing: 0.08em;
 }
 
@@ -1133,7 +1140,7 @@
   }
 
   .eyebrow {
-    font-size: 9px;
+    font-size: var(--fs-micro);
     letter-spacing: 0.16em;
   }
 
@@ -1152,7 +1159,7 @@
 
   .game-stats strong {
     min-width: 36px;
-    font-size: 12px;
+    font-size: var(--fs-caption);
   }
 
   .stats-divider {
@@ -1161,7 +1168,7 @@
 
   .skip-finale-btn {
     padding: 5px 9px;
-    font-size: 10px;
+    font-size: var(--fs-micro);
   }
 
   .stage {
@@ -1187,7 +1194,7 @@
   .gallery-caption {
     min-height: 34px;
     padding-inline: 12px;
-    font-size: 10px;
+    font-size: var(--fs-micro);
     line-height: 1.7;
   }
 
@@ -1217,7 +1224,7 @@
     right: 2%;
     bottom: 7%;
     width: 61%;
-    font-size: 10px;
+    font-size: var(--fs-micro);
   }
 
   .game-card {
@@ -1226,11 +1233,6 @@
 
   .card-description {
     font-size: 13px;
-  }
-
-  .rules {
-    gap: 9px;
-    font-size: 10px;
   }
 }
 
@@ -1316,7 +1318,7 @@
   .finale-letter {
     margin-top: 14px;
     padding: 14px 18px;
-    font-size: 12.5px;
+    font-size: var(--fs-caption);
     line-height: 2;
     max-width: 92%;
   }

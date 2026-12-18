@@ -8,7 +8,6 @@ type Quiz = {
   answer: number;
   correctNote: string;
   wrongNote: string;
-  letterLine: string;
 };
 
 type Clue = {
@@ -29,13 +28,11 @@ const clues: Clue[] = [
     y: 71,
     label: "雪地里的那封信",
     quiz: {
-      question:
-        "十年前的第一封。区长家的儿子，一朝落魄出海打渔。每次他情绪要爆发，总有一首 BGM 抢先响起，下到今天都没停。这封信署着谁的名字？",
+      question: "海王",
       options: ["周东海", "袁华", "大华哥"],
       answer: 1,
-      correctNote: "答对啦～一剪梅一响，就是他来了。那场雪，下了快十年还没停！",
+      correctNote: "答对啦～一剪梅一响，就是他来了",
       wrongNote: "再想想～听到《一剪梅》该想起谁呢？",
-      letterLine: "十三年前，有个演员的故事悄悄开始了，从雪地里那个少年讲起。",
     },
   },
   {
@@ -45,13 +42,11 @@ const clues: Clue[] = [
     y: 38,
     label: "雨夜里的那封信",
     quiz: {
-      question:
-        "他一出场自带雷雨 BGM。叛变而来的特工，阴狠、偏执、丧心病狂地帅，对姐姐却亲情极重。他说，要做别人拔不出来的眼中钉。他是？",
+      question: "汉奸",
       options: ["承瑞贝勒", "苏三省", "苏哲"],
       answer: 1,
       correctNote: "没错～又疯又深情的反派，这封是雨夜写给他的。",
       wrongNote: "不对哦～提示：这位在《麻雀》里，是从军统叛变过去的。",
-      letterLine: "有人把偏执活成了眼中钉，也把眼泪留给了雨夜。",
     },
   },
   {
@@ -61,13 +56,11 @@ const clues: Clue[] = [
     y: 77,
     label: "迷路的人的信",
     quiz: {
-      question:
-        "大内高手、汉王特使，高冷得不行的帅哥，实则是个路痴，撒花瓣、干呆萌小事，行走表情包。这封「迷路了」的信，是写给谁的？",
+      question: "路痴",
       options: ["山鸡", "乔慕渔", "高酋"],
       answer: 2,
       correctNote: "哈哈对～穿衣高冷，脱衣呆萌，不熟不伺候！",
       wrongNote: "再想想～这位可是会迷路的高手哦。",
-      letterLine: "有人把高冷留给世界，把呆萌留给自己人。",
     },
   },
   {
@@ -77,13 +70,11 @@ const clues: Clue[] = [
     y: 39,
     label: "桦城雨夜里的那封信",
     quiz: {
-      question:
-        "桦城的雨一直在下。他是刑侦队长，天资出众却活得像没有情绪。父亲被指为凶手后信念崩塌，抓了一年又一年罪犯，还是问出「这个世界并没有变好，我这个警察有什么用」。这封信，写给谁？",
+      question: "桦城的雨一直在下",
       options: ["傅子遇", "陆离", "包朗"],
       answer: 1,
       correctNote: "答对啦～雨还在下，但他骨子里守着的正义和善意没有变。",
       wrongNote: "再看看～提示：桦城的刑侦队长，和池震从仇敌变成唯一的知己。",
-      letterLine: "有人在桦城的雨里怀疑过正义，却始终没有放开手。",
     },
   },
   {
@@ -93,13 +84,11 @@ const clues: Clue[] = [
     y: 27,
     label: "水云楼的那封信",
     quiz: {
-      question:
-        "民国北平的梨园魁首，台上是风华绝代的男旦，台下是抱着大肘子的干饭人。要戏不要命，粉丝见了都想喊一声「老板」。他是？",
+      question: "梨园魁首",
       options: ["商细蕊", "唐僧", "素水"],
       answer: 0,
       correctNote: "商老板本人～台上贵妃，台下肘子，这封信他收下了！",
       wrongNote: "不对哦～提示：水云楼的班主，是唱旦角的那位。",
-      letterLine: "有人要戏不要命，台上是贵妃，台下是干饭人。",
     },
   },
   {
@@ -109,13 +98,11 @@ const clues: Clue[] = [
     y: 39,
     label: "真话写成的信",
     quiz: {
-      question:
-        "一群电影人困在别墅里只想扬名立万，只有他想知道真相。前记者、编剧，因坚持真话被封杀，爬通风管道探案是他的高光。他是？",
+      question: "编剧",
       options: ["明浩", "托尼", "李家辉"],
       answer: 2,
       correctNote: "答对啦～打火机的微光里，他从来只说真话。",
       wrongNote: "再想想～「我既然张嘴就要说真话」是谁说的来着？",
-      letterLine: "众人只想扬名立万，只有他，只想说真话。",
     },
   },
   {
@@ -125,13 +112,11 @@ const clues: Clue[] = [
     y: 28,
     label: "寄给大海的信",
     quiz: {
-      question:
-        "名字自带反差。总给别人带来热闹，自己却没能从海上回来。小镇摩托青年、车队大哥，浮夸爱吹牛，讲义气也欠外债。这封寄给大海的信，署着谁？",
+      question: "小镇摩托青年",
       options: ["周欢歌", "杨十月", "艾青"],
       answer: 0,
       correctNote: "答对啦～欢歌一响，命运登场。大海记得那个少年。",
       wrongNote: "再猜猜～他可是《四海》里想搞酒吧的车队大哥。",
-      letterLine: "有人把欢歌留在了海上，少年没有回来。",
     },
   },
   {
@@ -141,13 +126,11 @@ const clues: Clue[] = [
     y: 73,
     label: "戏台上的那封信",
     quiz: {
-      question:
-        "京剧花脸名角，专演楚霸王。被人顶替、一度颓唐，最后顶着大帅的枪，一字不改唱完了原版《霸王别姬》。这封戏台上的信，是写给谁的？",
+      question: "楚霸王",
       options: ["陈默", "金啸天", "商细蕊"],
       answer: 1,
       correctNote: "对啦～枪顶在头上也不改戏，这才是真霸王的气魄！",
       wrongNote: "不对哦～提示：这位是唱花脸的，和唱旦角的那位不是一个人。",
-      letterLine: "枪顶在头上，一字不改，戏比天大。",
     },
   },
   {
@@ -157,13 +140,11 @@ const clues: Clue[] = [
     y: 73,
     label: "深渊寄来的信",
     quiz: {
-      question:
-        "最沉的一封。表面斯文温和的纪录片导演，讲究「客观记录」，实则把暴行说得文质彬彬。观众说：大鬼不吃人，把人送去给小鬼吃。他是？",
+      question: "把暴行讲成文明",
       options: ["威廉", "小岛幸夫", "万虎"],
       answer: 1,
       correctNote: "答对啦～这个角色他演完缓了很久，是「文明外壳下的恶」。",
       wrongNote: "再想想～这位是《反人类暴行》里的日本纪录片导演。",
-      letterLine: "也有人把恶演得文质彬彬，提醒我们深渊的模样。",
     },
   },
   {
@@ -173,13 +154,11 @@ const clues: Clue[] = [
     y: 75,
     label: "最后一封 · 半米也很好",
     quiz: {
-      question:
-        "最后一封。还是那个副驾，只是戴上了眼镜、揣起了保温杯。大雾里他说：就算只开半米，你也开得很好。这封信，写给谁？",
+      question: "半米也很好",
       options: ["孙宇强", "十二少", "方俊生"],
       answer: 0,
       correctNote: "「半米也很好」～最后一封，稳稳寄到！",
       wrongNote: "再想想～张驰的老搭档，从第一部陪到了终章。",
-      letterLine: "最后，还是那句话：就算只开半米，你也开得很好。",
     },
   },
 ];
@@ -356,7 +335,7 @@ export default function App() {
           <header className="topbar">
             <div className="eyebrow">
               <span className="eyebrow-line" />
-              光影来信 · 互动篇
+              给电影人的情书
             </div>
             {status === "reading" && (
               <div className="game-stats" aria-live="polite">
@@ -439,7 +418,7 @@ export default function App() {
                   : delivered.length > 0
                     ? delivered.length === clues.length - 1
                       ? `最后一封信的光，在画里等着你`
-                      : `第 ${delivered.length} 封已送达。画里的他，悄悄退了一步……`
+                      : `第 ${delivered.length} 封已送达。`
                     : "画里有一处微微在闪，那是第一封信，在等你拆开"}
               </p>
             </div>
@@ -459,23 +438,23 @@ export default function App() {
           </div>
           <div className="finale-letter">
             <p className="finale-lead" style={{ animationDelay: "0.5s" }}>
-              十封信都寄到了。那么：
+              你说过，有限的生命里能体验无限的人生。
             </p>
-            {delivered.map((clue, i) => (
-              <p key={clue.id} style={{ animationDelay: `${1.0 + i * 0.28}s` }}>
-                {clue.quiz.letterLine}
-              </p>
-            ))}
-            <p style={{ animationDelay: `${1.0 + delivered.length * 0.28}s` }}>
-              入行十三年，十三个角色，封封有回响。
-            </p>
-            <p style={{ animationDelay: `${1.15 + delivered.length * 0.28}s` }}>
-              第1届 · 给电影人的情书 · 收信人奖
-            </p>
-            <p className="finale-name" style={{ animationDelay: `${1.3 + delivered.length * 0.28}s` }}>
+            <p style={{ animationDelay: "0.78s" }}>你是——</p>
+            <p style={{ animationDelay: "1.06s" }}>雪地里那个寻找爱情的少年。</p>
+            <p style={{ animationDelay: "1.34s" }}>那个溺水的坏人，越挣扎，沉得越快。</p>
+            <p style={{ animationDelay: "1.62s" }}>又可爱又迷糊但是对人真诚的大内高手。</p>
+            <p style={{ animationDelay: "1.9s" }}>那个在桦城的雨里站了许久的人，离，是离别的离。</p>
+            <p style={{ animationDelay: "2.18s" }}>那个戏比天大、最恨是生离死别的梨园魁首。</p>
+            <p style={{ animationDelay: "2.46s" }}>一个求真者，被封杀了，也没学会圆谎。</p>
+            <p style={{ animationDelay: "2.74s" }}>一首短暂但是嘹亮的欢歌。</p>
+            <p style={{ animationDelay: "3.02s" }}>戏比天大的楚霸王，是文质彬彬的恶魔，也是半米也很好的巴音布鲁克王后。</p>
+            <p style={{ animationDelay: "3.3s" }}>一段又一段的人生，构成了你作为电影人的十三年。</p>
+            <p style={{ animationDelay: "3.58s" }}>给电影人的情书 · 收信人奖</p>
+            <p className="finale-name" style={{ animationDelay: "3.86s" }}>
               尹正
             </p>
-            <cite style={{ animationDelay: `${1.5 + delivered.length * 0.28}s` }}>by shubai</cite>
+            <cite style={{ animationDelay: "4.1s" }}>by shubai</cite>
           </div>
           <button className="gold-button finale-replay" onClick={startGame}>
             <span>再读一遍这十封信</span>
@@ -492,10 +471,7 @@ export default function App() {
             <p className="card-kicker">颁奖礼特别环节</p>
             <h2>拆开散落在电影里的信</h2>
             <p className="card-description">
-              电影是一封写了百年的情书，而你心里也有想寄的人。
-              他的十个角色，此刻正藏在这幅画框里。信要一封一封地拆，
-              每一封都署着一个名字，认出他，信才算是寄到了。
-              不用赶时间，读信的人，从来不该被催。
+              电影是一封写了百年的情书，他的十个角色，此刻正藏在这幅画框里。
             </p>
             <button className="gold-button" onClick={startGame}>
               <span>拆开第一封</span>
