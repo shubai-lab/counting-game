@@ -1000,11 +1000,13 @@
 }
 
 .card-description {
-  max-width: 390px;
+  /* 开场正文一句话强制单行（用户要求不换行）；用 clamp 缩小字号适配窄屏 */
+  max-width: none;
   margin: 20px auto 0;
   color: rgba(245, 220, 166, 0.68);
-  font-size: var(--fs-body);
+  font-size: clamp(11px, 3.4vw, var(--fs-body));
   line-height: 2;
+  white-space: nowrap;
 }
 
 .rules {
@@ -1231,9 +1233,7 @@
     padding: 39px 25px 36px;
   }
 
-  .card-description {
-    font-size: 13px;
-  }
+  /* 正文已强制单行，字号由 clamp 自适应，无需断点覆盖 */
 }
 
 /* ============================================================
