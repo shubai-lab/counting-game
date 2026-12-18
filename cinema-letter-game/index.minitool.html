@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：小工具容器为全屏 WebView，内容延伸到刘海/胶囊区域 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>给电影人的情书</title>
+    <style>
+      /* JS 未运行时的静态首屏骨架（容器启动规范）：
+         主题底色 + 标题 + 用途说明，React 接管后由 #root 内内容替换视觉 */
+      #root:empty::before {
+        display: block;
+        margin: 18vh auto 0;
+        padding: 0 24px;
+        color: #e9c978;
+        font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+        font-size: 28px;
+        letter-spacing: 0.28em;
+        text-align: center;
+        content: "给电影人的情书";
+      }
+      #root:empty::after {
+        display: block;
+        margin: 18px auto 0;
+        padding: 0 24px;
+        color: rgba(245, 220, 166, 0.68);
+        font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        text-align: center;
+        content: "在画框里找出十封署着他角色名字的信";
+      }
+    </style>
+  </head>
+  <body style="background:#260403;margin:0;">
+    <div id="root"></div>
+    <!-- Vite 打包占位：构建后由 vite.minitool.config.ts 内插件改写为经典脚本标签（容器禁 type="module"） -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

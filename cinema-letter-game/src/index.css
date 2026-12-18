@@ -1,56 +1,115 @@
-@import "tailwindcss";
+/* 基线重置：原 Tailwind preflight 的必要子集（项目未使用任何工具类，
+   preflight 中被布局实际依赖的规则在此显式声明；Chrome 61 兼容） */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
 
-@layer base {
-  :root {
-    color: #fff3c4;
-    background: #260403;
-    font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
-    /* 字号标准：全站正文只用这四档，大字（标题/名字）走各自 clamp
-       10px 装饰微标 · 12px 辅助说明 · 14px 正文 · 15px 题干与数据 */
-    --fs-micro: 10px;
-    --fs-caption: 12px;
-    --fs-body: 14px;
-    --fs-emphasis: 15px;
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+:root {
+  color: #fff3c4;
+  background: #260403;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  /* 字号标准：全站正文只用这四档，大字（标题/名字）走各自 clamp
+     10px 装饰微标 · 12px 辅助说明 · 14px 正文 · 15px 题干与数据 */
+  --fs-micro: 10px;
+  --fs-caption: 12px;
+  --fs-body: 14px;
+  --fs-emphasis: 15px;
+}
+
+body {
+  min-width: 320px;
+  /* Chrome 61 无 dvh：vh 基线在前，新值在后 */
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* 焦点环基线：Chrome 61 无 :focus-visible，先给 :focus 常显；
+   新内核由 @supports 让鼠标点击聚焦不显示环，键盘焦点保留 */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+summary:focus,
+[role="button"]:focus,
+[role="tab"]:focus {
+  outline: 2px solid #fff0b0;
+  outline-offset: 4px;
+}
+
+@supports selector(:focus-visible) {
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible),
+  input:focus:not(:focus-visible),
+  select:focus:not(:focus-visible),
+  textarea:focus:not(:focus-visible),
+  summary:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible),
+  [role="tab"]:focus:not(:focus-visible) {
+    outline: none;
   }
+}
 
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    min-width: 320px;
-    min-height: 100dvh;
-    overflow-x: hidden;
-  }
-
-  button {
-    cursor: pointer;
-  }
-
-  button:disabled {
-    cursor: default;
-  }
-
-  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
-    outline: 2px solid #fff0b0;
-    outline-offset: 4px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 .game-shell {
   position: relative;
+  min-height: 100vh;
   min-height: 100dvh;
   /* 终幕内容可超出视口；滚动统一由 html/body 承担（正常朝向），
      手机旋转布局下由旋转后的 .game-shell 自己滚（见横板断点） */
@@ -72,7 +131,10 @@
      往下滚时暗角底缘会从屏幕中间横穿出一条黑线。fixed 让边缘暗角
      恒定罩在视口上，滚动时不再「穿过」画面（旋转布局下另见横板断点） */
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 8;
   pointer-events: none;
   content: "";
@@ -96,7 +158,7 @@
   width: 18vw;
   min-width: 155px;
   height: 110%;
-  background-image: url("assets/42714e6e3299acc4.webp");
+  background-image: url("./assets/42714e6e3299acc4.webp");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
@@ -119,6 +181,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   width: min(100%, 1080px);
   margin: 0 auto;
   padding: 26px 20px 12px;
@@ -128,6 +191,9 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  /* Chrome 61 flex 不支持 gap：以子项 margin 作基线，新值覆盖 */
+  column-gap: 13px;
+  gap: 13px;
   color: #e9c978;
   font-size: var(--fs-caption);
   letter-spacing: 0.28em;
@@ -136,23 +202,32 @@
 .eyebrow-line {
   width: 34px;
   height: 1px;
+  margin-right: 13px;
   background: #c99f4e;
 }
 
 .game-stats {
   display: flex;
   align-items: center;
+  column-gap: 20px;
   gap: 20px;
   padding: 8px 18px;
   border: 1px solid rgba(232, 194, 105, 0.28);
   background: rgba(37, 2, 1, 0.42);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
 .game-stats div {
   display: flex;
   align-items: baseline;
+  column-gap: 9px;
   gap: 9px;
+}
+
+.game-stats div + div {
+  /* Chrome 61 无 flex gap：分隔线两侧留出等效间距 */
+  margin-left: 20px;
 }
 
 .game-stats small {
@@ -193,7 +268,7 @@
 }
 
 .skip-finale-btn:hover,
-.skip-finale-btn:focus-visible {
+.skip-finale-btn:focus {
   color: #f6dc95;
   border-color: rgba(232, 194, 105, 0.7);
   background: rgba(232, 194, 105, 0.08);
@@ -204,6 +279,7 @@
   z-index: 4;
   display: flex;
   flex-direction: column;
+  width: 100%;
   width: min(100%, 1080px);
   margin: 0 auto;
   padding: 0;
@@ -212,11 +288,20 @@
 .gallery-column {
   position: relative;
   width: 100%;
-  aspect-ratio: 4918 / 2614;
-  padding-top: 7.95%;
+  /* Chrome 61 无 aspect-ratio：padding-top 百分比盒作高度基线
+     （4918/2614≈53.11%，加原 7.95% 顶部装饰 padding ≈ 61.06%）；
+     支持 aspect-ratio 的内核由下方 @supports 恢复装饰 padding */
+  padding-top: 61.06%;
   background:
     radial-gradient(circle at 50% 55%, rgba(164, 52, 30, 0.36), transparent 58%),
     linear-gradient(100deg, #250302, #852318 47%, #290303);
+}
+
+@supports (aspect-ratio: 1 / 1) {
+  .gallery-column {
+    aspect-ratio: 4918 / 2614;
+    padding-top: 7.95%;
+  }
 }
 
 .hanging-chain {
@@ -246,6 +331,7 @@
   position: relative;
   width: 82.6%;
   margin: 0 auto;
+  padding: 18px;
   padding: clamp(13px, 1.6vw, 25px);
   background: linear-gradient(
     135deg,
@@ -263,7 +349,10 @@
 
 .painting-frame::before {
   position: absolute;
-  inset: 7px;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  left: 7px;
   z-index: 2;
   content: "";
   pointer-events: none;
@@ -279,7 +368,10 @@
 }
 
 .frame-shadow {
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
 }
@@ -288,6 +380,7 @@
 .frame-bottom {
   left: 0;
   width: 100%;
+  height: 18px;
   height: clamp(13px, 1.6vw, 25px);
 }
 
@@ -302,6 +395,7 @@
 .frame-left,
 .frame-right {
   top: 0;
+  width: 18px;
   width: clamp(13px, 1.6vw, 25px);
   height: 100%;
 }
@@ -317,6 +411,8 @@
 .painting {
   position: relative;
   /* 画框内容区真值 4028×1840（Figma）；锁定比例后图层百分比在任何宽度下都精确对应 */
+  /* Chrome 61 无 aspect-ratio：padding-top = 1840/4028 ≈ 45.68% 作基线 */
+  padding-top: 45.68%;
   aspect-ratio: 4028 / 1840;
   /* 原 Figma 画框不裁剪内容（图层允许溢出，如周欢歌右侧 ~2%）；
      底图自身的 cover 裁切改由 .collage-clip 包裹层负责 */
@@ -352,7 +448,10 @@
    原画框不裁剪内容，这里也保持 visible，允许图层溢出（周欢歌右缘/孙宇强1旋转外扩） */
 .cast-collage {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: visible;
   pointer-events: none;
 }
@@ -464,7 +563,10 @@
 
 .painting-vignette {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   background: radial-gradient(circle, transparent 44%, rgba(17, 5, 1, 0.62) 100%);
   box-shadow: inset 0 0 18px 4px #160704;
@@ -483,7 +585,10 @@
 
 .clue-ring {
   position: absolute;
-  inset: 8px;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
   border: 1px solid rgba(255, 237, 161, 0.72);
   border-radius: 50%;
   box-shadow:
@@ -501,7 +606,10 @@
 }
 
 .clue.is-found .clue-ring {
-  inset: 2px;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  left: 2px;
   border-color: #fff2ad;
   background: rgba(228, 163, 58, 0.2);
   animation: found-burst 0.6s ease-out forwards;
@@ -564,6 +672,9 @@
   color: transparent;
   background: linear-gradient(180deg, #fff0a7 4%, #d6a846 43%, #8e5e1c 100%);
   background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 52px;
   font-size: clamp(40px, 4.4vw, 72px);
   font-weight: 400;
   letter-spacing: 0.05em;
@@ -592,7 +703,10 @@
 
 .person-halo {
   position: absolute;
-  inset: 14% 0 2%;
+  top: 14%;
+  right: 0;
+  bottom: 2%;
+  left: 0;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(230, 92, 41, 0.36), transparent 68%);
   filter: blur(12px);
@@ -600,7 +714,10 @@
 
 .person {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -624,6 +741,7 @@
   bottom: 12%;
   width: 55%;
   color: #f5dda4;
+  font-size: 12px;
   font-size: clamp(11px, 1vw, 15px);
   line-height: 1.9;
   text-align: right;
@@ -663,6 +781,7 @@
 }
 
 .quiz-card {
+  width: 100%;
   width: min(560px, 100%);
   text-align: left;
 }
@@ -678,13 +797,11 @@
 .quiz-options {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .quiz-option {
   display: flex;
   align-items: center;
-  gap: 14px;
   padding: 13px 18px;
   border: 1px solid rgba(232, 194, 105, 0.4);
   color: #f7e3b0;
@@ -697,6 +814,21 @@
     border-color 0.2s ease,
     background 0.2s ease,
     transform 0.2s ease;
+}
+
+/* Chrome 61 无 flex gap：选项间 margin 作基线，新值覆盖 */
+.quiz-option + .quiz-option {
+  margin-top: 12px;
+}
+
+.quiz-options {
+  row-gap: 12px;
+  gap: 12px;
+}
+
+.quiz-option {
+  column-gap: 14px;
+  gap: 14px;
 }
 
 .quiz-option:not(:disabled):hover {
@@ -794,9 +926,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 92%;
   width: min(92vw, 900px);
+  min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
+  padding: 8vh 20px 40px;
   padding: 8dvh 20px 40px;
   text-align: center;
 }
@@ -815,10 +950,13 @@
 
 .finale-person-wrap {
   position: relative;
+  width: 100%;
   width: min(630px, 100vw);
   margin-top: 12px;
   /* 两张 PNG 画布同为 4918×2614（ratio 1.882），完全重叠对齐：
      人物内容中心在画布 35.0%, 飘带内容中心在 68.5%，都是设计原位 */
+  /* Chrome 61 无 aspect-ratio：padding-top = 2614/4918 ≈ 53.15% 作基线 */
+  padding-top: 53.15%;
   aspect-ratio: 4918 / 2614;
   animation: person-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* 不加 delay：人物本身是 after 布局完成后才开始下载的图片，
@@ -828,12 +966,18 @@
 .finale-person-wrap .person-halo {
   position: absolute;
   /* 人物内容垂直占画布 3.7%~100%，光晕罩住整个人物本体 */
-  inset: 4% 8% 0;
+  top: 4%;
+  right: 8%;
+  bottom: 0;
+  left: 8%;
 }
 
 .finale-person {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -866,6 +1010,7 @@
   border: 1px solid rgba(232, 194, 105, 0.35);
   background: linear-gradient(155deg, rgba(255, 218, 137, 0.07), transparent 60%);
   color: #ffe9ad;
+  font-size: 14px;
   font-size: clamp(13px, 1.6vw, 16px);
   letter-spacing: 0.12em;
   line-height: 2.2;
@@ -882,6 +1027,7 @@
 .finale-name {
   margin-top: 10px;
   color: #fff0a7;
+  font-size: 44px;
   font-size: clamp(39px, 6vw, 54px);
   font-weight: 600;
   letter-spacing: 0.5em;
@@ -918,19 +1064,33 @@
 
 .modal-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 50;
-  display: grid;
-  place-items: center;
+  /* Chrome 61 无 place-items/align-content：flex 居中作基线 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 24px;
   background: rgba(22, 1, 0, 0.66);
+  -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
   /* 遮罩本身不做入场动画：带 backdrop-filter 的元素一旦做 opacity 动画，
      动画期间 blur 会被合成器丢弃，玩家会看到一帧没有遮罩的画框 */
 }
 
+@supports (display: grid) and (place-items: center) {
+  .modal-backdrop {
+    display: grid;
+    place-items: center;
+  }
+}
+
 .game-card {
   position: relative;
+  width: 100%;
   width: min(510px, 100%);
   padding: 44px 48px 46px;
   overflow: hidden;
@@ -994,6 +1154,7 @@
 
 .game-card h2 {
   color: #fff0ba;
+  font-size: 30px;
   font-size: clamp(25px, 4vw, 36px);
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -1004,6 +1165,7 @@
   max-width: none;
   margin: 20px auto 0;
   color: rgba(245, 220, 166, 0.68);
+  font-size: 12px;
   font-size: clamp(11px, 3.4vw, var(--fs-body));
   line-height: 2;
   white-space: nowrap;
@@ -1013,11 +1175,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   margin: 24px 0;
   color: #dfbd75;
   font-size: var(--fs-caption);
   letter-spacing: 0.08em;
+}
+
+/* Chrome 61 无 flex gap：规则行分隔用 margin，新值覆盖 */
+.rules > * + * {
+  margin-left: 14px;
+}
+
+.rules {
+  column-gap: 14px;
+  gap: 14px;
 }
 
 .rules i {
@@ -1032,7 +1203,6 @@
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 34px;
   min-width: 205px;
   padding: 14px 18px 14px 25px;
   border: 1px solid #edcf86;
@@ -1044,6 +1214,16 @@
   transition:
     transform 0.2s ease,
     filter 0.2s ease;
+}
+
+/* Chrome 61 无 flex gap：按钮内文字与箭头用 margin 基线 */
+.gold-button span {
+  margin-right: 34px;
+}
+
+.gold-button {
+  column-gap: 34px;
+  gap: 34px;
 }
 
 .gold-button:hover {
@@ -1059,6 +1239,7 @@
 }
 
 .result-card {
+  width: 100%;
   width: min(540px, 100%);
 }
 
@@ -1137,6 +1318,7 @@
 
 @media (max-width: 620px) {
   .topbar {
+    width: 100%;
     width: min(100%, 430px);
     padding: 17px 18px;
   }
@@ -1151,8 +1333,18 @@
   }
 
   .game-stats {
+    column-gap: 10px;
     gap: 10px;
     padding: 6px 9px;
+  }
+
+  .game-stats div {
+    column-gap: 10px;
+    gap: 10px;
+  }
+
+  .game-stats div + div {
+    margin-left: 10px;
   }
 
   .game-stats small {
@@ -1174,7 +1366,10 @@
   }
 
   .stage {
+    width: 100%;
     width: min(100%, 430px);
+    margin-left: auto;
+    margin-right: auto;
     margin-inline: auto;
     padding: 0;
   }
@@ -1195,6 +1390,8 @@
 
   .gallery-caption {
     min-height: 34px;
+    padding-left: 12px;
+    padding-right: 12px;
     padding-inline: 12px;
     font-size: var(--fs-micro);
     line-height: 1.7;
@@ -1243,7 +1440,8 @@
 @media (max-width: 620px) and (orientation: portrait) {
   html,
   body {
-    /* 旋转后视口的「宽」其实是屏幕的高，用 svh 保证地址栏收展也稳定 */
+    /* 旋转后视口的「宽」其实是屏幕的高；svh 保证地址栏收展也稳定（Chrome 61 回退 vh） */
+    width: 100vh;
     width: 100svh;
     height: 100vw;
     overflow: hidden;
@@ -1255,6 +1453,7 @@
     position: absolute;
     top: 0;
     left: 100vw;
+    width: 100vh;
     width: 100svh;
     height: 100vw;
     min-height: 0;
@@ -1271,7 +1470,10 @@
      黑线不会穿屏 */
   .game-shell::after {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 8;
     box-shadow: none;
     background:
@@ -1283,23 +1485,33 @@
   /* 弹窗跟着舞台一起转（position: fixed 相对旋转后的容器定位） */
   .modal-backdrop {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     /* 竖屏旋转后视口高度 = 100vw（通常 ≤750），内容超高时在遮罩内上下滑动 */
-    align-content: safe center;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 16px 24px;
+    /* Chrome 61 无 align-content: safe center：block 流基线，
+       margin auto 让卡片在遮罩内垂直居中（内容超高时退化为顶部对齐，可滑动） */
+    display: block;
   }
 
   .game-card {
+    width: 100%;
     width: min(480px, 100%);
+    max-height: 750px;
     max-height: min(750px, calc(100vw - 32px));
+    margin-top: auto;
+    margin-bottom: auto;
     margin-block: auto;
     padding: 30px 34px 32px;
     overflow-y: auto;
   }
 
   .quiz-card {
+    width: 100%;
     width: min(560px, 100%);
   }
 
@@ -1307,10 +1519,12 @@
   .finale-stage {
     width: 100%;
     min-height: 100%;
+    padding: 5vh 20px 32px;
     padding: 5dvh 20px 32px;
   }
 
   .finale-person-wrap {
+    width: 93%;
     width: min(510px, 93%);
     margin-top: 8px;
   }
@@ -1332,31 +1546,37 @@
 @media (max-height: 500px) and (orientation: landscape) {
   /* 真横屏手机：高度极小，压缩顶部留白让画框尽量占满 */
   .topbar {
+    width: 100%;
     width: min(100%, 560px);
     margin-top: 10px;
     padding: 11px 16px;
   }
 
   .stage {
+    width: 100%;
     width: min(100%, 940px);
   }
 
   /* 真横屏矮视口的弹窗同样限高可滑 */
   .modal-backdrop {
-    align-content: safe center;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 12px 20px;
+    display: block;
   }
 
   .game-card {
+    max-height: 750px;
     max-height: min(750px, calc(100vh - 24px));
+    margin-top: auto;
+    margin-bottom: auto;
     margin-block: auto;
     overflow-y: auto;
     padding: 26px 32px 28px;
   }
 
   .quiz-card {
+    width: 96vw;
     width: min(560px, 96vw);
   }
 
@@ -1365,7 +1585,12 @@
   }
 
   .quiz-options {
+    row-gap: 9px;
     gap: 9px;
+  }
+
+  .quiz-option + .quiz-option {
+    margin-top: 9px;
   }
 
   .quiz-option {
@@ -1373,11 +1598,14 @@
   }
 
   .finale-stage {
+    width: 96vw;
     width: min(96vw, 760px);
+    padding: 4vh 16px 24px;
     padding: 4dvh 16px 24px;
   }
 
   .finale-person-wrap {
+    width: 70%;
     width: min(450px, 70%);
   }
 }
