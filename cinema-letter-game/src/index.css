@@ -1493,9 +1493,10 @@ summary:focus,
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 16px 24px;
-    /* Chrome 61 无 align-content: safe center：block 流基线，
-       margin auto 让卡片在遮罩内垂直居中（内容超高时退化为顶部对齐，可滑动） */
-    display: block;
+    /* Chrome 61 无 align-content: safe center：改用 flex + 卡片 auto margin——
+       flex 容器内 auto margin 有空隙即垂直居中，内容超高时归零贴顶可滑动（等价 safe center）。
+       注意不能用 block 流：block 里竖直 auto margin 计算为 0，卡片会贴顶不居中 */
+    display: flex;
   }
 
   .game-card {
@@ -1557,12 +1558,12 @@ summary:focus,
     width: min(100%, 940px);
   }
 
-  /* 真横屏矮视口的弹窗同样限高可滑 */
+  /* 真横屏矮视口的弹窗同样限高可滑（flex + auto margin 等价 safe center） */
   .modal-backdrop {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 12px 20px;
-    display: block;
+    display: flex;
   }
 
   .game-card {
