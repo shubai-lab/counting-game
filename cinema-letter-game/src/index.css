@@ -955,9 +955,13 @@ summary:focus,
   margin-top: 12px;
   /* 两张 PNG 画布同为 4918×2614（ratio 1.882），完全重叠对齐：
      人物内容中心在画布 35.0%, 飘带内容中心在 68.5%，都是设计原位 */
-  /* Chrome 61 无 aspect-ratio：padding-top = 2614/4918 ≈ 53.15% 作基线 */
-  padding-top: 53.15%;
-  aspect-ratio: 4918 / 2614;
+  /* 画布顶部 0~13%（rows 0~103）是原设计给标题留的固有透明区，无任何可见内容
+     （飘带 faint 首行 row 104、人物 solid 首行 row 132）。画框收成 87% 画布高
+     （2274/4918），消除标题与人物间的大空行；图片底部锚定、上探出框顶的
+     13% 全是透明像素，视觉无损 */
+  /* Chrome 61 无 aspect-ratio：padding-top = 2274/4918 ≈ 46.24% 作基线 */
+  padding-top: 46.24%;
+  aspect-ratio: 4918 / 2274;
   animation: person-arrive 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   /* 不加 delay：人物本身是 after 布局完成后才开始下载的图片，
      叠加 0.6s 延迟 + 下载耗时，真机上人物要等约 3 秒才出现 */
@@ -965,8 +969,9 @@ summary:focus,
 
 .finale-person-wrap .person-halo {
   position: absolute;
-  /* 人物内容垂直占画布 3.7%~100%，光晕罩住整个人物本体 */
-  top: 4%;
+  /* 光晕维持画布坐标不变：原 top 为画布高 4%，新框高只有 87% 画布高，
+     (4% - 13%) / 87% = -10.34%；底部仍贴画布底 */
+  top: -10.34%;
   right: 8%;
   bottom: 0;
   left: 8%;
@@ -974,25 +979,23 @@ summary:focus,
 
 .finale-person {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  /* 与飘带图同几何：宽 100%、高按画布比例自动（796/1500）、锚定画布底。
+     新框高 87% 画布高，图片顶部自动探出框外 13%（全透明，不可见），
+     两图严格同尺寸同位置，重叠对齐不变 */
   left: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom;
   filter: drop-shadow(25px 24px 16px rgba(0, 0, 0, 0.42));
 }
 
 .finale-ribbon {
   position: absolute;
-  /* 两张图画布同为 4918×2614：与人物图完全重叠对齐（共用同一个中心点），
-     内容在画布上的相对位置即 Figma 设计位置 */
+  /* 与 .finale-person 同几何：两图画布同为 4918×2614 完全重叠对齐，
+     宽 100%、高按画布比例自动、锚定画布底。faint 顶部渐变从画布 13% 起，
+     新框裁掉的上 13% 无可见内容 */
   left: 0;
   bottom: 0;
   width: 100%;
-  object-fit: contain;
   filter: drop-shadow(0 12px 10px rgba(29, 6, 0, 0.38));
 }
 
