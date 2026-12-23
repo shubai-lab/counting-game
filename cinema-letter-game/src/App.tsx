@@ -325,7 +325,7 @@ export default function App() {
   const currentClue = clues[current];
 
   return (
-    <main className="game-shell">
+    <main className={`game-shell${status === "finale" ? " is-finale" : ""}`}>
       <div className="ambient-light" aria-hidden="true" />
       <div className="curtain curtain-left" aria-hidden="true" />
       <div className="curtain curtain-right" aria-hidden="true" />

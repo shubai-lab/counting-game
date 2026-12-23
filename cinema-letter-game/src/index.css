@@ -141,6 +141,12 @@ summary:focus,
   box-shadow: inset 0 0 130px 28px rgba(0, 0, 0, 0.78);
 }
 
+/* 终幕移除边缘暗角：人物图四周本有大量透明画布区，暗角罩上来
+   显形为「黑色遮罩」盖住人物（用户反馈）。画框页的影院暗角保留 */
+.game-shell.is-finale::after {
+  content: none;
+}
+
 .ambient-light {
   position: absolute;
   top: -20%;
@@ -1483,6 +1489,11 @@ summary:focus,
       linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 130px),
       linear-gradient(0deg, rgba(0, 0, 0, 0.62), transparent 130px),
       linear-gradient(90deg, rgba(0, 0, 0, 0.66), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.66));
+  }
+
+  /* 终幕同样移除三段式暗角（旋转布局覆盖同样受 is-finale 控制） */
+  .game-shell.is-finale::after {
+    background: none;
   }
 
   /* 弹窗跟着舞台一起转（position: fixed 相对旋转后的容器定位） */
