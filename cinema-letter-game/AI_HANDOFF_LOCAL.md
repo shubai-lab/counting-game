@@ -86,6 +86,7 @@
 - [x] 终幕图黑遮罩清除（2026-12-22）：d5a0c15c68cf2670.webp 顶部 rows 20~280 有素材导出遗留的孤立暗色半透明像素（alpha 1~180 & RGB max<50，与实体距离>3px，共 26,086 个）显形为「黑色遮罩」。已用 numpy+PIL 脚本清除（solid 实体像素零损伤、画布尺寸不变、底部正常羽化边保留），数据+视觉双验证通过
 - [x] 终幕标题与人物间大空行修复（2026-12-22，CSS 几何方案）：根因=两张终幕图画布顶部 0~13%（rows 0~103）固有透明区被 `.finale-person-wrap` 的 padding-top 53.15% 撑出视觉空行。实测该区只有 alpha≤1 的噪声像素（飘带 faint 首行 row 104、人物 solid 首行 row 132）。修法：画框比例 4918/2614 → **4918/2274**（padding-top 46.24%），`.finale-person`/`.finale-ribbon` 改为 `left:0; bottom:0; width:100%` 去掉 object-fit:contain（图片按画布比例自然高、顶部透明区探出框外不可见，两图同几何重叠对齐不变）；`.person-halo` top 4% → -10.34%（画布坐标换算）。双线 build + 双 audit PASS + zip 重打包 587KB 完成
 - [x] 终幕移除边缘暗角（2026-12-23，collab 944ef30d / gh-pages 08818ac5）：用户反馈「黑遮罩还在」——实为 `.game-shell::after` 全站影院暗角（inset box-shadow，旋转布局下为三段式渐变），罩在人物图四周大量透明画布区上显形为黑色遮罩。修法：App.tsx 给 `.game-shell` 按状态加 `is-finale` 类，index.css 新增 `.game-shell.is-finale::after { content: none }`（基线）与 `background: none`（旋转断点覆盖），终幕不渲染暗角，画框页暗角保留。双 audit PASS，zip 重打包 587KB。线上版本 JS hash `OCpc34-Y`
+- [x] minitool zip 白名单过滤（2026-12-23）：小红书上传报「不支持的文件类型 .gitattributes」（dist-minitool 里被 vite build 拷入的 LFS 标记文件）。重打包脚本改为按平台白名单扩展名过滤（jpg/css/aac/gif/svg/png/js/webp/wav/woff/mp4/mp3/jpeg/json/html/woff2/m4a），zip 现 26 文件 587KB，audit PASS。**以后重打 zip 都要走这个过滤，别整目录打包**
 
 ## 二次加固（2026-12-17，针对用户手机复测到的「遮罩全消失 3 秒 / 终幕 3~5 秒才出现」）
 
